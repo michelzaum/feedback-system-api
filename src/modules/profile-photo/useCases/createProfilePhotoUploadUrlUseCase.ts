@@ -18,7 +18,6 @@ export class CreateProfilePhotoUploadUrlUseCase extends BaseUseCase<
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         userId: data.userId,
-        fileName: data.fileName,
         contentType: data.contentType,
       }),
     });

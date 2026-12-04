@@ -1,6 +1,5 @@
 export interface IProfilePhotoUploadUrlRequest {
   userId: string;
-  fileName: string;
   contentType: string;
 }
 
