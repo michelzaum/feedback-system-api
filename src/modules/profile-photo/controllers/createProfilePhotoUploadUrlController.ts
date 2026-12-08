@@ -9,16 +9,15 @@ export class CreateProfilePhotoUploadUrlController {
     request: Request<{}, {}, ICreateProfilePhotoUploadUrlRequestBody>,
     response: Response,
   ) {
-    const { contentType } = request.body;
+    const { fileName } = request.body;
 
-    if (typeof contentType !== "string" || !["image/jpeg", "image/png", "image/webp", "image/gif"].includes(contentType)) {
-      return response.status(400).json({ error: "Unsupported image content type" });
+    if (typeof fileName !== "string" || fileName.length === 0) {
+      return response.status(400).json({ error: "fileName is required" });
     }
 
     try {
       const result = await this.createProfilePhotoUploadUrlUseCase.execute({
-        userId: request.userId!,
-        contentType,
+        fileName,
       });
 
       return response.json(result);

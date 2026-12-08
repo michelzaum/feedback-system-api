@@ -1,3 +1,3 @@
 export interface ICreateProfilePhotoUploadUrlRequestBody {
-  contentType: string;
+  fileName: string;
 }

@@ -11,27 +11,18 @@ export class CreateProfilePhotoUploadUrlUseCase extends BaseUseCase<
   protected async executeInternal(
     data: IProfilePhotoUploadUrlRequest,
   ): Promise<IProfilePhotoUploadUrlResponse> {
-    const apiUrl = process.env.PROFILE_PHOTO_UPLOAD_API_URL ?? "https://api-for-upload.example";
+    const apiUrl = process.env.PROFILE_PHOTO_UPLOAD_API_URL ?? "";
 
     const response = await fetch(apiUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        userId: data.userId,
-        contentType: data.contentType,
-      }),
+      body: JSON.stringify({ fileName: data.fileName }),
     });
 
     if (!response.ok) {
       throw new Error("Unable to create profile photo upload URL");
     }
 
-    const result = (await response.json()) as IProfilePhotoUploadUrlResponse;
-
-    if (!result.uploadUrl || !result.key) {
-      throw new Error("Invalid profile photo upload URL response");
-    }
-
-    return result;
+    return (await response.json()) as IProfilePhotoUploadUrlResponse;
   }
 }
