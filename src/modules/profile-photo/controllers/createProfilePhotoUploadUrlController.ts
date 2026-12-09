@@ -17,6 +17,7 @@ export class CreateProfilePhotoUploadUrlController {
 
     try {
       const result = await this.createProfilePhotoUploadUrlUseCase.execute({
+        userId: request.userId!,
         fileName,
       });
 

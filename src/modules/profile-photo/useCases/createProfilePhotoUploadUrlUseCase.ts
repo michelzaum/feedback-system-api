@@ -3,11 +3,16 @@ import type {
   IProfilePhotoUploadUrlRequest,
   IProfilePhotoUploadUrlResponse,
 } from "../interfaces/IProfilePhotoUploadUrl";
+import type { IUserRepository } from "../../user/repositories/interfaces/IUserRepository";
 
 export class CreateProfilePhotoUploadUrlUseCase extends BaseUseCase<
   IProfilePhotoUploadUrlRequest,
   IProfilePhotoUploadUrlResponse
 > {
+  constructor(private readonly userRepository: IUserRepository) {
+    super();
+  }
+
   protected async executeInternal(
     data: IProfilePhotoUploadUrlRequest,
   ): Promise<IProfilePhotoUploadUrlResponse> {
@@ -23,6 +28,14 @@ export class CreateProfilePhotoUploadUrlUseCase extends BaseUseCase<
       throw new Error("Unable to create profile photo upload URL");
     }
 
-    return (await response.json()) as IProfilePhotoUploadUrlResponse;
+    const result = (await response.json()) as IProfilePhotoUploadUrlResponse;
+
+    if (!result.uploadUrl || !result.key) {
+      throw new Error("Invalid profile photo upload URL response");
+    }
+
+    await this.userRepository.updateProfilePhotoKey(data.userId, result.key);
+
+    return result;
   }
 }

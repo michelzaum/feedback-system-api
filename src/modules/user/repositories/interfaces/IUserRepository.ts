@@ -7,6 +7,7 @@ export interface IUserRepository {
     id: string,
     data: Partial<ICreateUserRepositoryInput>,
   ): Promise<IUser | undefined>;
+  updateProfilePhotoKey(userId: string, fileKey: string): Promise<void>;
   delete(id: string): Promise<void>;
   deleteAccount(userId: string): Promise<void>;
   findById(id: string): Promise<IUser | null>;

@@ -1,5 +1,9 @@
 export interface IProfilePhotoUploadUrlRequest {
+  userId: string;
   fileName: string;
 }
 
-export type IProfilePhotoUploadUrlResponse = unknown;
+export interface IProfilePhotoUploadUrlResponse {
+  uploadUrl: string;
+  key: string;
+}
