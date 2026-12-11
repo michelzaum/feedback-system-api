@@ -34,12 +34,12 @@ export class GetProfilePhotoUrlUseCase extends BaseUseCase<
       throw new Error("Unable to get profile photo URL");
     }
 
-    const result = (await response.json()) as { signedUrl: string };
+    const result = (await response.json()) as { url?: string };
 
-    if (typeof result.signedUrl !== "string" || result.signedUrl.length === 0) {
+    if (typeof result.url !== "string" || result.url.length === 0) {
       throw new Error("Invalid profile photo URL response");
     }
 
-    return { signedUrl: result.signedUrl, fileKey: user.fileKey };
+    return { signedUrl: result.url, fileKey: user.fileKey };
   }
 }
