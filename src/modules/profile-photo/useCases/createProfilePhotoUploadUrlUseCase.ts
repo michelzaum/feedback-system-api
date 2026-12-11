@@ -30,11 +30,11 @@ export class CreateProfilePhotoUploadUrlUseCase extends BaseUseCase<
 
     const result = (await response.json()) as IProfilePhotoUploadUrlResponse;
 
-    if (!result.uploadUrl || !result.key) {
+    if (!result.signedUrl || !result.fileKey) {
       throw new Error("Invalid profile photo upload URL response");
     }
 
-    await this.userRepository.updateProfilePhotoKey(data.userId, result.key);
+    await this.userRepository.updateProfilePhotoKey(data.userId, result.fileKey);
 
     return result;
   }

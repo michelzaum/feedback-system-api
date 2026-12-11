@@ -4,6 +4,6 @@ export interface IProfilePhotoUploadUrlRequest {
 }
 
 export interface IProfilePhotoUploadUrlResponse {
-  uploadUrl: string;
-  key: string;
+  signedUrl: string;
+  fileKey: string;
 }
