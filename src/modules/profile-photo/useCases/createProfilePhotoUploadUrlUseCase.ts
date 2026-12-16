@@ -20,7 +20,7 @@ export class CreateProfilePhotoUploadUrlUseCase extends BaseUseCase<
       process.env.PROFILE_PHOTO_UPLOAD_API_URL!;
 
     const response = await fetch(apiUrl, {
-      method: "PUT",
+      method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         fileName: data.fileName,

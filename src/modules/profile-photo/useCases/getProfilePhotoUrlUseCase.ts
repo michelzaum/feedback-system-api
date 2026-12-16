@@ -23,8 +23,7 @@ export class GetProfilePhotoUrlUseCase extends BaseUseCase<
     }
 
     const apiUrl = new URL(
-      process.env.PROFILE_PHOTO_GET_API_URL ||
-        "https://ymkgpuxx15.execute-api.us-east-1.amazonaws.com/default/getUserProfilePhotoPresignedUrl",
+      process.env.PROFILE_PHOTO_GET_API_URL!
     );
     apiUrl.searchParams.set("filename", user.fileKey);
 
