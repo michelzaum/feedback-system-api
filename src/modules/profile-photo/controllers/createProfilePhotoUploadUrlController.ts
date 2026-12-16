@@ -9,16 +9,21 @@ export class CreateProfilePhotoUploadUrlController {
     request: Request<{}, {}, ICreateProfilePhotoUploadUrlRequestBody>,
     response: Response,
   ) {
-    const { fileName } = request.body;
+    const { fileName, contentType } = request.body;
 
     if (typeof fileName !== "string" || fileName.length === 0) {
       return response.status(400).json({ error: "fileName is required" });
+    }
+
+    if (typeof contentType !== "string" || contentType.length === 0) {
+      return response.status(400).json({ error: "contentType is required" });
     }
 
     try {
       const result = await this.createProfilePhotoUploadUrlUseCase.execute({
         userId: request.userId!,
         fileName,
+        contentType,
       });
 
       return response.json(result);

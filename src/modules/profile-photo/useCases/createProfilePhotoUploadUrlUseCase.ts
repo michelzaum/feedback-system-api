@@ -16,12 +16,16 @@ export class CreateProfilePhotoUploadUrlUseCase extends BaseUseCase<
   protected async executeInternal(
     data: IProfilePhotoUploadUrlRequest,
   ): Promise<IProfilePhotoUploadUrlResponse> {
-    const apiUrl = process.env.PROFILE_PHOTO_UPLOAD_API_URL ?? "";
+    const apiUrl =
+      process.env.PROFILE_PHOTO_UPLOAD_API_URL!;
 
     const response = await fetch(apiUrl, {
-      method: "POST",
+      method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fileName: data.fileName }),
+      body: JSON.stringify({
+        fileName: data.fileName,
+        contentType: data.contentType,
+      }),
     });
 
     if (!response.ok) {

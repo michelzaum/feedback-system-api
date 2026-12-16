@@ -67,6 +67,13 @@ export class PrismaUserRepository implements IUserRepository {
     });
   }
 
+  async clearProfilePhotoKey(userId: string): Promise<void> {
+    await prisma.users.update({
+      where: { id: userId },
+      data: { fileKey: null },
+    });
+  }
+
   async delete(id: string): Promise<void> {
     await prisma.users.delete({
       where: { id },

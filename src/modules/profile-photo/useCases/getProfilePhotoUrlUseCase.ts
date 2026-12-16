@@ -23,21 +23,23 @@ export class GetProfilePhotoUrlUseCase extends BaseUseCase<
     }
 
     const apiUrl = new URL(
-      process.env.PROFILE_PHOTO_GET_API_URL ??
-        "https://83jqgu7v16.execute-api.us-east-1.amazonaws.com/default/getUserProfilePhotoPresignedUrl",
+      process.env.PROFILE_PHOTO_GET_API_URL ||
+        "https://ymkgpuxx15.execute-api.us-east-1.amazonaws.com/default/getUserProfilePhotoPresignedUrl",
     );
     apiUrl.searchParams.set("filename", user.fileKey);
 
     const response = await fetch(apiUrl, { method: "GET" });
 
     if (!response.ok) {
-      throw new Error("Unable to get profile photo URL");
+      await this.userRepository.clearProfilePhotoKey(data.userId);
+      return null;
     }
 
     const result = (await response.json()) as { url?: string };
 
     if (typeof result.url !== "string" || result.url.length === 0) {
-      throw new Error("Invalid profile photo URL response");
+      await this.userRepository.clearProfilePhotoKey(data.userId);
+      return null;
     }
 
     return { signedUrl: result.url, fileKey: user.fileKey };
