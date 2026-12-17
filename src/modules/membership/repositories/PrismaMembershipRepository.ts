@@ -71,6 +71,7 @@ export class PrismaMembershipRepository implements IMembershipRepository {
       name: membership.users.name,
       email: membership.users.email,
       role: membership.role,
+      fileKey: membership.users.fileKey,
     }));
   }
 

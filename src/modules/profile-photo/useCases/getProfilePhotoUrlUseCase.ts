@@ -4,6 +4,7 @@ import type {
   IGetProfilePhotoUrlRequest,
   IGetProfilePhotoUrlResponse,
 } from "../interfaces/IGetProfilePhotoUrl";
+import { getProfilePhotoSignedUrl } from "../services/getProfilePhotoSignedUrl";
 
 export class GetProfilePhotoUrlUseCase extends BaseUseCase<
   IGetProfilePhotoUrlRequest,
@@ -22,25 +23,13 @@ export class GetProfilePhotoUrlUseCase extends BaseUseCase<
       return null;
     }
 
-    const apiUrl = new URL(
-      process.env.PROFILE_PHOTO_GET_API_URL!
-    );
-    apiUrl.searchParams.set("filename", user.fileKey);
+    const signedUrl = await getProfilePhotoSignedUrl(user.fileKey);
 
-    const response = await fetch(apiUrl, { method: "GET" });
-
-    if (!response.ok) {
+    if (!signedUrl) {
       await this.userRepository.clearProfilePhotoKey(data.userId);
       return null;
     }
 
-    const result = (await response.json()) as { url?: string };
-
-    if (typeof result.url !== "string" || result.url.length === 0) {
-      await this.userRepository.clearProfilePhotoKey(data.userId);
-      return null;
-    }
-
-    return { signedUrl: result.url, fileKey: user.fileKey };
+    return { signedUrl, fileKey: user.fileKey };
   }
 }
