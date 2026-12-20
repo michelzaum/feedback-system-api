@@ -37,6 +37,26 @@ export class InMemoryUserRepository implements IUserRepository {
     return Promise.resolve(user);
   }
 
+  updateProfilePhotoKey(userId: string, fileKey: string): Promise<void> {
+    const user = this.users.find((item) => item.id === userId);
+
+    if (user) {
+      user.fileKey = fileKey;
+    }
+
+    return Promise.resolve();
+  }
+
+  clearProfilePhotoKey(userId: string): Promise<void> {
+    const user = this.users.find((item) => item.id === userId);
+
+    if (user) {
+      user.fileKey = null;
+    }
+
+    return Promise.resolve();
+  }
+
   delete(id: string): Promise<void> {
     this.users = this.users.filter((item) => item.id !== id);
     return Promise.resolve();

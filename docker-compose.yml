@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: impruv-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: impruv
+      POSTGRES_PASSWORD: impruv_local_123
+      POSTGRES_DB: impruv
+    ports:
+      - "5432:5432"
+    volumes:
+      - impruv_data:/var/lib/postgresql/data
+
+volumes:
+  impruv_data:

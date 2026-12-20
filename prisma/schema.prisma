@@ -29,6 +29,7 @@ model Users {
   name          String
   email         String         @unique
   password_hash String
+  fileKey       String?        @map("file_key")
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
   memberships   Memberships[]
