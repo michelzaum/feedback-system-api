@@ -48,6 +48,7 @@ import { makeSignOutController } from '../modules/sign-out/factories/makeSignOut
 import { makeRefreshTokenController } from '../modules/refresh-token/factories/makeRefreshTokenController';
 import { makeCreateProfilePhotoUploadUrlController } from '../modules/profile-photo/factories/makeCreateProfilePhotoUploadUrlController';
 import { makeGetProfilePhotoUrlController } from '../modules/profile-photo/factories/makeGetProfilePhotoUrlController';
+import { makeDeleteProfilePhotoController } from '../modules/profile-photo/factories/makeDeleteProfilePhotoController';
 
 // import { makeHealthCheckController } from '../modules/health/factories/makeHealthCheckController';
 
@@ -110,6 +111,7 @@ app.patch('/users/:id', async (req, res) => makeUpdateUserController().handle(re
 app.get('/me', async (req, res) => makeGetCurrentUserController().handle(req, res));
 app.post('/me/profile-photo/upload-url', async (req, res) => makeCreateProfilePhotoUploadUrlController().handle(req, res));
 app.get('/me/profile-photo/url', async (req, res) => makeGetProfilePhotoUrlController().handle(req, res));
+app.delete('/me/profile-photo', async (req, res) => makeDeleteProfilePhotoController().handle(req, res));
 app.get('/me/organizations', async (req, res) => makeFindMyOrganizationsController().handle(req, res));
 app.get('/me/members', async (req, res) => makeFindMyOrganizationsMembersController().handle(req, res));
 app.delete('/users/:id', async (req, res) => makeDeleteUserController().handle(req, res));
